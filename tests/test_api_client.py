@@ -23,16 +23,8 @@ from zvuk_music.exceptions import (
     UnauthorizedError,
 )
 
-<<<<<<< provider
-from music_assistant.helpers.throttle_retry import Throttler
-from music_assistant.providers.zvuk_music.api_client import ZvukMusicClient, handle_zvuk_errors
-||||||| upstream-base
-from music_assistant.helpers.throttle_retry import Throttler
-from provider.api_client import ZvukMusicClient, handle_zvuk_errors
-=======
 from music_assistant.helpers.throttle_retry import ThrottlerManager
-from provider.api_client import ZvukMusicClient, handle_zvuk_errors
->>>>>>> upstream-head
+from music_assistant.providers.zvuk_music.api_client import ZvukMusicClient, handle_zvuk_errors
 
 # ---------------------------------------------------------------------------
 # Helpers
