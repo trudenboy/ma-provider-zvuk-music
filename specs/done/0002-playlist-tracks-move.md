@@ -2,7 +2,7 @@
 id: "0002"
 title: "Reorder playlist tracks"
 size: S
-status: inprogress
+status: done
 priority: P1
 effort_minutes: 10
 feature_id: PLAYLIST_TRACKS_MOVE
