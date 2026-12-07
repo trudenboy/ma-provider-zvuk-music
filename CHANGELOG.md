@@ -269,3 +269,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reverse-synced upstream PR #6904 (WIP)
 - Reverse-synced upstream PR #7193 (WIP)
 - Reverse-synced upstream PR #8105 (WIP)
+- Reverse-synced upstream PR #7965 (WIP)
