@@ -15,7 +15,7 @@ body:
         Укажите версию провайдера Zvuk Music, которая реально установлена в Music Assistant
         (например, из настроек источника или лога). Версия в репозитории или последнем
         GitHub Release может отличаться от встроенной в ваш релиз MA.
-      placeholder: "e.g. 1.8.12"
+      placeholder: "e.g. 1.8.14"
     validations:
       required: true
 
@@ -25,7 +25,7 @@ body:
       label: Версия zvuk-music (если известна)
       description: |
         Укажите версию библиотеки `zvuk-music`, если она видна в логах или зависимостях Music Assistant.
-      placeholder: "e.g. 0.6.3"
+      placeholder: "e.g. 0.6.4"
 
   - type: input
     id: ma_version
