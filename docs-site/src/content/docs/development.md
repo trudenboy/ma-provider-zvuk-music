@@ -114,7 +114,7 @@ test: add streaming test
 
 ## Debug-логирование
 
-Включите debug-логи для `music_assistant.providers.zvuk_music` и `zvuk_music` в настройках логирования Music Assistant. В debug-логах доступны:
+Включите debug-логи для провайдера Zvuk Music в Music Assistant (его логгер — дочерний от логгера Music Assistant, например `music_assistant.zvuk_music`) и для логгера библиотеки `zvuk_music`. В debug-логах доступны:
 
 - имена API-операций, метод и путь запроса (без query-параметров), HTTP-статус, длительность и количество результатов;
 - имена GraphQL-операций и ошибки, которые вернул API;
