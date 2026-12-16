@@ -114,7 +114,7 @@ test: add streaming test
 
 ## Debug Logging
 
-Enable debug logging for `music_assistant.providers.zvuk_music` and `zvuk_music` in the Music Assistant logging configuration. Debug logs include:
+Enable debug logging for the Zvuk Music provider in Music Assistant (its logger is a child of the Music Assistant logger, for example `music_assistant.zvuk_music`) and for the `zvuk_music` library logger. Debug logs include:
 
 - API operation names, request method and path (query strings stripped), HTTP status, duration, and result counts;
 - GraphQL operation names and returned errors;
