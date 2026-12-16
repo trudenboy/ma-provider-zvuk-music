@@ -24,7 +24,7 @@ For the full Docker dev environment guide see [docs/dev-docker.md](docs/dev-dock
 - **Library sync** — Artists, Albums, Tracks (Liked), Playlists synced to MA library
 - **Library editing** — Like / unlike Artists, Albums, Tracks, Playlists directly from MA
 - **Search** — Tracks, Artists, Albums, Playlists
-- **Playlist management** — Create playlists, add and remove tracks
+- **Playlist management** — Create playlists, add, remove, and reorder tracks
 - **Audio quality** — High (MP3 320 kbps) / Lossless (FLAC)
 
 ## Documentation

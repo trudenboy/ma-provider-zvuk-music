@@ -6,13 +6,13 @@ description: Guide to running tests and linters for the Zvuk Music provider
 ## Quick start
 
 ```bash
-uv run pytest provider/tests/ -v
+uv run pytest tests/ -v
 ```
 
 With coverage report:
 
 ```bash
-uv run pytest provider/tests/ -v --cov=provider/ --cov-report=term-missing
+uv run pytest tests/ -v --cov=provider/ --cov-report=term-missing
 ```
 
 ## CI pipeline
@@ -31,7 +31,7 @@ Tests run against `music-assistant/server@dev` (no fork — lightweight CI).
 | Tool | Purpose |
 |------|---------|
 | `uv` | Virtual environment and dependency management |
-| `Python 3.12` | Target language version |
+| `Python 3.14` | Target language version |
 | `pytest` | Test framework |
 | `pytest-cov` | Coverage data collection |
 | `Codecov` | Coverage report upload (automatic in CI) |
@@ -67,7 +67,7 @@ Coverage reports are automatically uploaded to Codecov on every CI push.
 To view coverage locally:
 
 ```bash
-uv run pytest provider/tests/ --cov=provider/ --cov-report=html
+uv run pytest tests/ --cov=provider/ --cov-report=html
 open htmlcov/index.html
 ```
 

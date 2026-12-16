@@ -29,7 +29,7 @@ Lossless FLAC quality requires a Zvuk Music subscription. Free accounts can stre
 | [Lyrics](/ma-provider-zvuk-music/en/features/lyrics/) | ✅ |
 | [Similar Tracks / Radio Mode](/ma-provider-zvuk-music/en/features/similar-tracks/) | ✅ |
 | Browse catalogue | ✅ |
-| Playlist management (create, add, remove tracks) | ✅ |
+| Playlist management (create, add, remove, and reorder tracks) | ✅ |
 | Maximum quality | Lossless FLAC (with subscription) |
 | Login method | Token (X-Auth-Token) |
 
@@ -43,7 +43,7 @@ Token acquisition instructions and full settings reference: [Configuration](/ma-
 
 ## Known Issues
 
-- The OAuth token may expire and require re-authentication
-- Multiple Zvuk Music accounts cannot be added simultaneously
+- The X-Auth-Token may expire and require entering a new one
+- HTTP 418 / ServicePipe errors require Music Assistant 2.11+ and disabling VPN/ad blockers for `zvuk.com`
 
 Full list: [Known Issues](/ma-provider-zvuk-music/en/known-issues/).

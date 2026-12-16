@@ -35,4 +35,5 @@ Recommendations appear on the **MA home screen** (Discover). The provider return
 
 - Recommendations depend on your Zvuk Music listening history
 - Editorial picks are the same for all users
+- The "Made for you" group is enabled on the home screen by default; the "Collections" group is off by default and can be enabled in the MA home screen row settings
 - If both groups are empty, the recommendations section is not shown
