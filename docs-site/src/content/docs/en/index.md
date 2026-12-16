@@ -44,6 +44,6 @@ Token acquisition instructions and full settings reference: [Configuration](/ma-
 ## Known Issues
 
 - The X-Auth-Token may expire and require entering a new one
-- HTTP 418 / ServicePipe errors require Music Assistant 2.11+ and disabling VPN/ad blockers for `zvuk.com`
+- HTTP 418 / ServicePipe errors require Music Assistant 2.11+ and provider 1.8.14+ (`zvuk-music==0.6.4`), plus disabling VPN/ad blockers for `zvuk.com`
 
 Full list: [Known Issues](/ma-provider-zvuk-music/en/known-issues/).

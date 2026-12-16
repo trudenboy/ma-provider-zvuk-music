@@ -45,6 +45,6 @@ description: Документация провайдера Zvuk Music для Mus
 ## Известные проблемы
 
 - X-Auth-Token может истечь и потребовать повторного ввода
-- Ошибки HTTP 418 / ServicePipe требуют Music Assistant 2.11+ и отключения VPN/блокировщиков для `zvuk.com`
+- Ошибки HTTP 418 / ServicePipe требуют Music Assistant 2.11+ и провайдера 1.8.14+ (`zvuk-music==0.6.4`), а также отключения VPN/блокировщиков для `zvuk.com`
 
 Полный список — на странице [Известные проблемы](/ma-provider-zvuk-music/known-issues/).

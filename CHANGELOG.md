@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.14] - 2026-12-16
+
+### Changed
+
+- Require `zvuk-music[async]==0.6.4`.
+
+### Fixed
+
+- Requests to Zvuk's REST endpoints now use the request URL as `Referer`, avoiding HTTP 418 responses from ServicePipe on profile, lyrics, and editorial recommendation endpoints.
+
 ## [1.8.13] - 2026-12-16
 
 ### Changed
