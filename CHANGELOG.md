@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The "Collections" recommendation row is now hidden from the home screen by default, while "Made for you" remains enabled.
 
+### Fixed
+
+- Connecting now reports a clear provider-unavailable error when Zvuk's anti-bot protection blocks both the profile and API endpoints.
+
 ## [1.8.12] - 2026-12-07
 
 ### Added
