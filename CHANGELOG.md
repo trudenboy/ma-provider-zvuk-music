@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.13] - 2026-12-16
+
+### Changed
+
+- The "Collections" recommendation row is now hidden from the home screen by default, while "Made for you" remains enabled.
+
 ## [1.8.12] - 2026-12-07
 
 ### Added
@@ -277,4 +283,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reverse-synced upstream PR #8105 (WIP)
 - Reverse-synced upstream PR #7965 (WIP)
 - Reverse-synced upstream PR #8036 (WIP)
-- Reverse-synced upstream PR #8918 (WIP)
