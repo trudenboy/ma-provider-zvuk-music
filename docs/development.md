@@ -92,6 +92,17 @@ pre-commit run --all-files
 
 Runs: ruff (lint + format), mypy (type check), codespell.
 
+## Debug Logging
+
+Enable debug logging for `music_assistant.providers.zvuk_music` and `zvuk_music` in the Music Assistant logging configuration. Debug logs include:
+
+- API operation names, request method and path (query strings stripped), HTTP status, duration, and result counts;
+- GraphQL operation names and returned errors;
+- library sync batch progress, missing item counts, recommendations, playlist edits, and stream selection details;
+- anti-bot response status, `x-sp-crid`, and safe `Referer` values for ServicePipe diagnostics.
+
+Tokens, authorization headers, query strings, response bodies, and audio URLs are never logged.
+
 ## Conventional Commits
 
 Used in commit history and PR titles; `CHANGELOG.md` is maintained by hand:

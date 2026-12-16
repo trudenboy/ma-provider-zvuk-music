@@ -25,7 +25,7 @@ body:
       label: Версия zvuk-music (если известна)
       description: |
         Укажите версию библиотеки `zvuk-music`, если она видна в логах или зависимостях Music Assistant.
-      placeholder: "e.g. 0.6.4"
+      placeholder: "e.g. 0.6.6"
 
   - type: input
     id: ma_version
