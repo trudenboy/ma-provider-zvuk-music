@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.15] - 2026-12-16
+
+### Added
+
+- Expanded debug logging across API calls, library sync, recommendations, playlist edits, stream selection, lyrics, and image requests, including request timing, result counts, anti-bot diagnostics, and error context without logging tokens or audio URLs.
+
+### Changed
+
+- Require `zvuk-music[async]==0.6.6`.
+
 ## [1.8.14] - 2026-12-16
 
 ### Changed
