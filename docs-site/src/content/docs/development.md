@@ -5,9 +5,9 @@ description: Настройка окружения разработки, инс�
 
 ## Требования
 
-- Python 3.12+
+- Python 3.14+
 - [uv](https://docs.astral.sh/uv/) — `curl -LsSf https://astral.sh/uv/install.sh | sh`
-- ffmpeg 6.1+ (для интеграционных тестов MA)
+- ffmpeg 8.0+ (для интеграционных тестов MA)
   - macOS: `brew install ffmpeg`
   - Ubuntu: `sudo apt-get install ffmpeg`
 - Форк [trudenboy/ma-server](https://github.com/trudenboy/ma-server) (для dev-сервера)
@@ -38,35 +38,35 @@ pytest --cov=provider --cov-report=html tests/
 ### Наименование веток
 
 ```
-feature/<описание>    # новый функционал
+feat/<описание>       # новый функционал
 fix/<описание>        # исправления багов
 chore/<описание>      # обслуживание, обновление зависимостей
 ```
 
 `<описание>` — kebab-case, 2–4 слова. Примеры:
 ```
-feature/radio-mode-support
+feat/radio-mode-support
 fix/seek-position-reset
 chore/update-deps
 ```
 
-### Жизненный цикл feature-ветки
+### Жизненный цикл ветки
 
 ```bash
 # 1. Создать ветку от dev
 git checkout dev && git pull
-git checkout -b feature/radio-mode-support
+git checkout -b feat/radio-mode-support
 
 # 2. Разработка + тесты
 pytest tests/
 pre-commit run --all-files
 
-# 3. PR: feature/* → dev
-git push origin feature/radio-mode-support
+# 3. PR: feat/* → dev
+git push origin feat/radio-mode-support
 gh pr create --base dev --title "feat: add radio mode support"
 
 # 4. CI проходит → merge → удалить ветку
-git push origin --delete feature/radio-mode-support
+git push origin --delete feat/radio-mode-support
 ```
 
 ## Запуск dev-сервера
@@ -97,7 +97,7 @@ pre-commit run --all-files
 
 ## Conventional Commits
 
-Используются для автоматической генерации CHANGELOG:
+Используются в истории коммитов и заголовках PR; `CHANGELOG.md` ведётся вручную:
 ```
 feat: add radio mode support
 fix: fix seek position reset
@@ -107,11 +107,10 @@ test: add streaming test
 
 ## Процесс релиза
 
-1. PR: `dev` → `main`
-2. Слияние в `main`
-3. Запустить Release workflow: Actions → Release → Run workflow → ввести версию (например `1.1.0`)
-4. Workflow создаёт тег и GitHub Release (с авто-сгенерированными release notes)
-5. Авто-создаётся sync-PR в [trudenboy/ma-server](https://github.com/trudenboy/ma-server)
+1. Изменения попадают в `dev` через pull request.
+2. Мейнтейнер добавляет в `CHANGELOG.md` блок следующей версии и обновляет `VERSION`.
+3. Когда новый `VERSION` оказывается в `dev`, Pipeline запускает тесты, создаёт тег и GitHub Release, а также автоматически синхронизирует интеграционный форк и ветку upstream.
+4. Не меняйте `VERSION` в contributor-PR — файл принадлежит мейнтейнеру.
 
 ## Устранение неполадок
 

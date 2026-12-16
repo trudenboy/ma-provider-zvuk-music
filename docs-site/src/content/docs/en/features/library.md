@@ -47,6 +47,7 @@ Beyond sync, full playlist management is supported:
 | Create playlist | ✅ |
 | Add tracks to playlist | ✅ |
 | Remove tracks from playlist | ✅ |
+| Reorder playlist tracks | ✅ |
 
 :::note[Track removal from playlists]
 The Zvuk API does not support removing tracks by ID. The provider works around this: fetches all playlist tracks, excludes the target positions, then updates the full playlist with the remaining IDs.

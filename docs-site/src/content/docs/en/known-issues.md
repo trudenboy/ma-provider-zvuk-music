@@ -3,13 +3,26 @@ title: Known Issues
 description: Common problems with the Zvuk Music provider and their solutions
 ---
 
-## OAuth token expiration
+## X-Auth-Token stopped working
 
-**Symptoms:** The provider stops working after a few days or weeks without any apparent configuration errors.
+**Symptoms:** The provider stops working after some time without any apparent configuration errors.
 
-**Cause:** Zvuk Music OAuth tokens have a limited lifespan. Once expired, the provider loses access to the API.
+**Cause:** The X-Auth-Token has expired or was revoked.
 
-**Fix:** Re-authenticate in the provider settings: remove the current configuration, re-add the provider, and complete authorisation.
+**Fix:** Get a new X-Auth-Token and enter it in the provider settings: remove the current configuration or reset authentication, then add the provider again with the new token.
+
+---
+
+## HTTP 418 / ServicePipe / "Bot detected by Zvuk" errors
+
+**Symptoms:** Library sync, search, recommendations, or playback stop working. Logs contain `HTTP 418`, `ServicePipe Forbidden`, `Bot detected by Zvuk`, or an HTML page saying "Something is blocking the loading".
+
+**Cause:** Zvuk uses ServicePipe anti-bot protection, which may block requests from VPN, proxy, or ad-blocker networks.
+
+**Fix:**
+- Update Music Assistant to `2.11` or newer: `2.11` ships provider `1.8.12` with `zvuk-music==0.6.3`, which handles HTTP `418` responses properly.
+- Disable VPN, proxy, and ad blockers for `zvuk.com`, and verify that the site opens in a browser from the same device.
+- If the error persists, attach your Music Assistant and provider versions plus debug logs containing the error to a new issue.
 
 ---
 
@@ -33,10 +46,10 @@ description: Common problems with the Zvuk Music provider and their solutions
 
 ---
 
-## Multiple accounts not supported
+## Multiple accounts
 
-**Symptoms:** Adding a second Zvuk Music account causes the first one to stop working.
+**Symptoms:** Adding a second account seems to stop the first one from working.
 
-**Cause:** The current version of the provider supports only one Zvuk Music account.
+**Cause:** An old limitation from early provider versions. The provider now supports multiple instances (`multi_instance: true`).
 
-**Fix:** Use a single account. Multi-account support is planned for future versions.
+**Fix:** Add a second Zvuk Music instance in Music Assistant and enter the X-Auth-Token of the other account. If the issue persists on a current version, report it in an issue.

@@ -4,9 +4,9 @@
 
 ## Prerequisites
 
-- Python 3.12+
+- Python 3.14+
 - [uv](https://docs.astral.sh/uv/) — `curl -LsSf https://astral.sh/uv/install.sh | sh`
-- ffmpeg 6.1+ (for MA integration tests)
+- ffmpeg 8.0+ (for MA integration tests)
   - macOS: `brew install ffmpeg`
   - Ubuntu: `sudo apt-get install ffmpeg`
 - Fork of [trudenboy/ma-server](https://github.com/trudenboy/ma-server) (for dev server)
@@ -37,35 +37,35 @@ pytest --cov=provider --cov-report=html tests/
 ### Branch naming
 
 ```
-feature/<description>     # new functionality
+feat/<description>        # new functionality
 fix/<description>         # bugfixes
 chore/<description>       # maintenance, dependency updates
 ```
 
 `<description>` — kebab-case, 2–4 words. Examples:
 ```
-feature/radio-mode-support
+feat/radio-mode-support
 fix/seek-position-reset
 chore/update-deps
 ```
 
-### Feature branch lifecycle
+### Branch lifecycle
 
 ```bash
 # 1. Create branch from dev
 git checkout dev && git pull
-git checkout -b feature/radio-mode-support
+git checkout -b feat/radio-mode-support
 
 # 2. Development + tests
 pytest tests/
 pre-commit run --all-files
 
-# 3. PR: feature/* → dev
-git push origin feature/radio-mode-support
+# 3. PR: feat/* → dev
+git push origin feat/radio-mode-support
 gh pr create --base dev --title "feat: add radio mode support"
 
 # 4. CI passes → merge → delete branch
-git push origin --delete feature/radio-mode-support
+git push origin --delete feat/radio-mode-support
 ```
 
 ## Running Dev Server
@@ -94,7 +94,7 @@ Runs: ruff (lint + format), mypy (type check), codespell.
 
 ## Conventional Commits
 
-Used for automatic CHANGELOG generation:
+Used in commit history and PR titles; `CHANGELOG.md` is maintained by hand:
 ```
 feat: add radio mode support
 fix: fix seek position reset
@@ -104,11 +104,10 @@ test: add streaming test
 
 ## Release Process
 
-1. PR: `dev` → `main`
-2. Merge `main`
-3. Trigger Release workflow: Actions → Release → Run workflow → enter version (e.g. `1.1.0`)
-4. Workflow creates tag, GitHub Release (with auto-generated release notes)
-5. Sync PR auto-created in [trudenboy/ma-server](https://github.com/trudenboy/ma-server)
+1. Changes land on `dev` through pull requests.
+2. The maintainer adds the next version block to `CHANGELOG.md` and bumps `VERSION`.
+3. When the new `VERSION` lands on `dev`, the Pipeline workflow runs tests, creates the version tag and GitHub Release, and syncs the integration fork and upstream branch automatically.
+4. Do not bump `VERSION` in contributor PRs — the file is maintainer-owned.
 
 ## Working with Local MA Models
 
