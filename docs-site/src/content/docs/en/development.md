@@ -10,7 +10,7 @@ description: Development environment setup, tooling, and workflow for the Zvuk M
 - ffmpeg 8.0+ (for MA integration tests)
   - macOS: `brew install ffmpeg`
   - Ubuntu: `sudo apt-get install ffmpeg`
-- Fork of [trudenboy/ma-server](https://github.com/trudenboy/ma-server) (for dev server)
+- Docker — optional, for running MA locally (see [Docker](dev-docker.md))
 
 ## Setup
 
@@ -71,21 +71,14 @@ git push origin --delete feat/radio-mode-support
 
 ## Running Dev Server
 
-Starts Music Assistant with live provider code (no Docker, isolated from other work):
+Starts Music Assistant with live provider code:
 
 ```bash
-./scripts/dev-server.sh
+docker compose -f docker-compose.dev.yml up
 # UI: http://localhost:8095
 ```
 
-Requires fork of ma-server. Discovery order:
-1. `MA_SERVER_REPO=/path/to/ma-server ./scripts/dev-server.sh`
-2. `echo "/path/to/ma-server" > ma-server.repo` (gitignored)
-3. Autodetect: `../ma-server`, `~/Projects/ma-server`, `~/src/ma-server`, `~/dev/ma-server`
-
-:::note
-Dev server binds port 8095 — don't run `pytest tests/` (with mass fixture) simultaneously.
-:::
+See [Docker](dev-docker.md) for details about the local environment.
 
 ## Code Quality
 
@@ -109,8 +102,35 @@ test: add streaming test
 
 1. Changes land on `dev` through pull requests.
 2. The maintainer adds the next version block to `CHANGELOG.md` and bumps `VERSION`.
-3. When the new `VERSION` lands on `dev`, the Pipeline workflow runs tests, creates the version tag and GitHub Release, and syncs the integration fork and upstream branch automatically.
+3. When the new `VERSION` lands on `dev`, the Pipeline workflow runs tests, creates the version tag and GitHub Release. The community catalog registry checks the new release and offers the update on its channels within an hour. The GitHub Release text is shown as "What's new" in the Marketplace.
 4. Do not bump `VERSION` in contributor PRs — the file is maintainer-owned.
+
+## Shared Workspace (multi-provider)
+
+For simultaneous development of multiple providers with a shared MA server:
+
+```bash
+# From the ma-provider-tools repository:
+python3 scripts/dev-workspace.py init --dir ~/ma-workspace --all
+
+# Add a specific provider to an existing workspace:
+python3 scripts/dev-workspace.py add zvuk_music
+
+# Connect this repository to a workspace:
+./scripts/setup.sh --workspace ~/ma-workspace
+
+# Update everything to latest:
+python3 scripts/dev-workspace.py update --dir ~/ma-workspace
+
+# Start MA server:
+python3 scripts/dev-workspace.py run --dir ~/ma-workspace
+
+# Workspace status:
+python3 scripts/dev-workspace.py status --dir ~/ma-workspace
+```
+
+The workspace uses official `music-assistant/server@dev` and a shared Python 3.14 `.venv`. Existing checkouts and environments are reused; migrate older workspaces separately.
+Each provider is connected via symlink into `ma-server/music_assistant/providers/`.
 
 ## Debug Logging
 
@@ -125,14 +145,6 @@ Tokens, authorization headers, query strings, response bodies, and audio URLs ar
 
 ## Troubleshooting
 
-**`sync-to-fork.yml` fails — FORK_SYNC_PAT expired**
-
-Renew the PAT (needs `contents:write` on `trudenboy/ma-server`) then update the secret:
-
-```bash
-gh secret set FORK_SYNC_PAT --body "$NEW_PAT" --repo trudenboy/ma-provider-zvuk-music
-```
-
 **Port 8095 already in use**
 
 ```bash
@@ -140,19 +152,9 @@ lsof -i :8095
 kill <PID>
 ```
 
-**`dev-server.sh` can't find the fork**
-
-```bash
-# Option 1: env var
-MA_SERVER_REPO=~/work/ma-server ./scripts/dev-server.sh
-
-# Option 2: local override file (gitignored)
-echo "~/work/ma-server" > ma-server.repo
-```
-
 ## E2E Checklist
 
-Run before upstream PR or major release:
+Run before a release:
 
 - [ ] Provider connects successfully
 - [ ] Browse → Zvuk Music opens, library displayed

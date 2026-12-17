@@ -19,6 +19,12 @@
 
 > Слушайте свою библиотеку [Звук Музыки](https://zvuk.com/) через [Music Assistant](https://music-assistant.io/) с поддержкой поиска, управления плейлистами и воспроизведения без потерь.
 
+## Установка в Music Assistant
+
+Провайдер распространяется через [Music Assistant Community Catalog](https://github.com/music-assistant/community-catalog) и доступен в Music Assistant 2.11+ (включая beta и nightly). Включите community catalog в **Настройки → Marketplace**, найдите **Zvuk Music** с меткой **Community** и нажмите **Add**.
+
+Подробная инструкция — в [документации](https://trudenboy.github.io/ma-provider-zvuk-music/configuration/).
+
 ## Быстрый старт (Docker)
 
 ```bash
@@ -61,4 +67,4 @@ docker compose -f docker-compose.dev.yml up
 
 ## Лицензия
 
-[Apache 2.0](LICENSE) — история изменений в [CHANGELOG.md](CHANGELOG.md).
+[MIT](LICENSE) — история изменений в [CHANGELOG.md](CHANGELOG.md).

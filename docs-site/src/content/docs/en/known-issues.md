@@ -20,7 +20,7 @@ description: Common problems with the Zvuk Music provider and their solutions
 **Cause:** Zvuk uses ServicePipe anti-bot protection, which may block requests from VPN, proxy, or ad-blocker networks.
 
 **Fix:**
-- Update Music Assistant to `2.11` or newer (it ships provider `1.8.12` with HTTP `418` handling), and update the provider to `1.8.14` with `zvuk-music==0.6.4`, where REST requests send the correct `Referer` and avoid ServicePipe errors on profile, lyrics, and editorial endpoints.
+- Update Music Assistant to `2.11` or newer and the provider to `1.8.17` with `zvuk-music==0.6.6`, where REST requests send the correct `Referer` and avoid ServicePipe errors on profile, lyrics, and editorial endpoints; debug logs help diagnose remaining blocks.
 - Disable VPN, proxy, and ad blockers for `zvuk.com`, and verify that the site opens in a browser from the same device.
 - If the error persists, attach your Music Assistant and provider versions plus debug logs containing the error to a new issue.
 
