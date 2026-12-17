@@ -10,7 +10,7 @@ description: Настройка окружения разработки, инс�
 - ffmpeg 8.0+ (для интеграционных тестов MA)
   - macOS: `brew install ffmpeg`
   - Ubuntu: `sudo apt-get install ffmpeg`
-- Форк [trudenboy/ma-server](https://github.com/trudenboy/ma-server) (для dev-сервера)
+- Docker — опционально, для локального запуска MA (см. [Docker](dev-docker.md))
 
 ## Установка
 
@@ -71,21 +71,14 @@ git push origin --delete feat/radio-mode-support
 
 ## Запуск dev-сервера
 
-Запускает Music Assistant с актуальным кодом провайдера (без Docker, изолированно от остальной работы):
+Запускает Music Assistant с актуальным кодом провайдера:
 
 ```bash
-./scripts/dev-server.sh
+docker compose -f docker-compose.dev.yml up
 # UI: http://localhost:8095
 ```
 
-Требует форк ma-server. Порядок обнаружения:
-1. `MA_SERVER_REPO=/path/to/ma-server ./scripts/dev-server.sh`
-2. `echo "/path/to/ma-server" > ma-server.repo` (gitignored)
-3. Автообнаружение: `../ma-server`, `~/Projects/ma-server`, `~/src/ma-server`, `~/dev/ma-server`
-
-:::note
-Dev-сервер занимает порт 8095 — не запускайте `pytest tests/` (с фикстурой mass) одновременно.
-:::
+Подробнее о локальном окружении — на странице [Docker](dev-docker.md).
 
 ## Качество кода
 
@@ -109,8 +102,35 @@ test: add streaming test
 
 1. Изменения попадают в `dev` через pull request.
 2. Мейнтейнер добавляет в `CHANGELOG.md` блок следующей версии и обновляет `VERSION`.
-3. Когда новый `VERSION` оказывается в `dev`, Pipeline запускает тесты, создаёт тег и GitHub Release, а также автоматически синхронизирует интеграционный форк и ветку upstream.
+3. Когда новый `VERSION` оказывается в `dev`, Pipeline запускает тесты, создаёт тег и публикует GitHub Release. Community catalog проверяет новый релиз и в течение часа предлагает обновление на каналах, где он доступен. Текст GitHub Release используется в Marketplace как «What's new».
 4. Не меняйте `VERSION` в contributor-PR — файл принадлежит мейнтейнеру.
+
+## Shared Workspace (мульти-провайдер)
+
+Для одновременной разработки нескольких провайдеров с общим MA-сервером:
+
+```bash
+# В репозитории ma-provider-tools:
+python3 scripts/dev-workspace.py init --dir ~/ma-workspace --all
+
+# Добавить конкретный провайдер в существующий workspace:
+python3 scripts/dev-workspace.py add zvuk_music
+
+# Подключить текущий репозиторий к workspace:
+./scripts/setup.sh --workspace ~/ma-workspace
+
+# Обновить всё до последних версий:
+python3 scripts/dev-workspace.py update --dir ~/ma-workspace
+
+# Запустить MA-сервер:
+python3 scripts/dev-workspace.py run --dir ~/ma-workspace
+
+# Статус workspace:
+python3 scripts/dev-workspace.py status --dir ~/ma-workspace
+```
+
+Workspace использует официальный `music-assistant/server@dev` и общий `.venv` с Python 3.14. Существующие checkout и окружения переиспользуются; старый workspace нужно обновить отдельно.
+Каждый провайдер подключается через симлинк в `ma-server/music_assistant/providers/`.
 
 ## Debug-логирование
 
@@ -125,14 +145,6 @@ test: add streaming test
 
 ## Устранение неполадок
 
-**`sync-to-fork.yml` падает — истёк FORK_SYNC_PAT**
-
-Обнови PAT (нужны права `contents:write` на `trudenboy/ma-server`) и обнови секрет:
-
-```bash
-gh secret set FORK_SYNC_PAT --body "$NEW_PAT" --repo trudenboy/ma-provider-zvuk-music
-```
-
 **Порт 8095 занят**
 
 ```bash
@@ -140,19 +152,9 @@ lsof -i :8095
 kill <PID>
 ```
 
-**`dev-server.sh` не находит форк**
-
-```bash
-# Вариант 1: переменная окружения
-MA_SERVER_REPO=~/work/ma-server ./scripts/dev-server.sh
-
-# Вариант 2: файл локального переопределения (gitignored)
-echo "~/work/ma-server" > ma-server.repo
-```
-
 ## Чеклист E2E
 
-Запускай перед upstream PR или крупным релизом:
+Запускай перед релизом:
 
 - [ ] Провайдер подключается успешно
 - [ ] Browse → Zvuk Music открывается, библиотека отображается

@@ -7,6 +7,24 @@ import { Steps } from '@astrojs/starlight/components';
 
 Провайдер Zvuk Music требует **токен авторизации** — уникальный ключ вашего аккаунта. Это занимает около 2 минут и не требует установки дополнительных программ.
 
+## Установка из community catalog
+
+Zvuk Music распространяется через [Music Assistant Community Catalog](https://github.com/music-assistant/community-catalog) и доступен в Music Assistant 2.11+ (включая каналы 2.11, beta и nightly).
+
+<Steps>
+1. Войдите в Music Assistant с учётной записью администратора и откройте **Настройки → Marketplace**.
+
+2. Включите community catalog: нажмите **Enable** на карточке внизу вкладки **Discover** или **Enable the community catalog** в меню ⋮ и подтвердите предупреждение.
+
+3. Найдите **Zvuk Music** (метка **Community**) на вкладке **Music sources** и нажмите **Add** (или используйте **Настройки → Источники музыки → Добавить**).
+
+4. Подтвердите установку и переходите к настройке токена ниже.
+</Steps>
+
+> **Переход со встроенной версии.** Если Zvuk Music уже был настроен во встроенной версии Music Assistant, после обновления он установится из community catalog автоматически с сохранением настроек — даже если community catalog выключен.
+
+---
+
 ## Шаг 1 — Получите токен
 
 Токен хранится в вашем браузере после входа на zvuk.com. Его не нужно нигде регистрировать или создавать вручную.

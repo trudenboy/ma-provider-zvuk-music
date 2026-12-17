@@ -9,7 +9,7 @@
 - ffmpeg 8.0+ (for MA integration tests)
   - macOS: `brew install ffmpeg`
   - Ubuntu: `sudo apt-get install ffmpeg`
-- Fork of [trudenboy/ma-server](https://github.com/trudenboy/ma-server) (for dev server)
+- Docker — optional, for running MA locally (see [Docker](dev-docker.md))
 
 ## Setup
 
@@ -70,19 +70,14 @@ git push origin --delete feat/radio-mode-support
 
 ## Running Dev Server
 
-Starts Music Assistant with live provider code (no Docker, isolated from other work):
+Starts Music Assistant with live provider code:
 
 ```bash
-./scripts/dev-server.sh
+docker compose -f docker-compose.dev.yml up
 # UI: http://localhost:8095
 ```
 
-Requires fork of ma-server. Discovery order:
-1. `MA_SERVER_REPO=/path/to/ma-server ./scripts/dev-server.sh`
-2. `echo "/path/to/ma-server" > ma-server.repo` (gitignored)
-3. Autodetect: `../ma-server`, `~/Projects/ma-server`, `~/src/ma-server`, `~/dev/ma-server`
-
-**Note**: Dev server binds port 8095 — don't run `pytest tests/` (with mass fixture) simultaneously.
+See [Docker](dev-docker.md) for details about the local environment.
 
 ## Code Quality
 
@@ -117,7 +112,7 @@ test: add streaming test
 
 1. Changes land on `dev` through pull requests.
 2. The maintainer adds the next version block to `CHANGELOG.md` and bumps `VERSION`.
-3. When the new `VERSION` lands on `dev`, the Pipeline workflow runs tests, creates the version tag and GitHub Release, and syncs the integration fork and upstream branch automatically.
+3. When the new `VERSION` lands on `dev`, the Pipeline workflow runs tests, creates the version tag and GitHub Release. The community catalog registry checks the new release and offers the update on its channels within an hour. The GitHub Release text is shown as "What's new" in the Marketplace.
 4. Do not bump `VERSION` in contributor PRs — the file is maintainer-owned.
 
 ## Working with Local MA Models
@@ -133,18 +128,6 @@ uv pip install "music-assistant-models==<version>"
 
 ## Troubleshooting
 
-**`sync-to-fork.yml` fails — FORK_SYNC_PAT expired**
-
-Renew the PAT (needs `contents:write` on `trudenboy/ma-server`) then update the secret
-in each provider repo via gh CLI:
-
-```bash
-gh secret set FORK_SYNC_PAT --body "$NEW_PAT" --repo trudenboy/ma-provider-yandex-music
-gh secret set FORK_SYNC_PAT --body "$NEW_PAT" --repo trudenboy/ma-provider-kion-music
-gh secret set FORK_SYNC_PAT --body "$NEW_PAT" --repo trudenboy/ma-provider-zvuk-music
-gh secret set FORK_SYNC_PAT --body "$NEW_PAT" --repo trudenboy/ma-provider-msx-bridge
-```
-
 **Port 8095 already in use**
 
 Another MA instance is running. Find and stop it:
@@ -157,20 +140,6 @@ Or use a different data dir to confirm it's a separate instance:
 ```bash
 MA_DEV_DATA=~/.musicassistant-dev-alt ./scripts/dev-server.sh
 # Note: port 8095 is still fixed — stop the other instance first
-```
-
-**`dev-server.sh` can't find the fork**
-
-The script searches `../ma-server`, `~/Projects/ma-server`, `~/src/ma-server`, `~/dev/ma-server`.
-If your fork is elsewhere, set `MA_SERVER_REPO` or create `ma-server.repo`:
-
-```bash
-# Option 1: env var
-MA_SERVER_REPO=~/work/ma-server ./scripts/dev-server.sh
-
-# Option 2: local override file (gitignored)
-echo "~/work/ma-server" > ma-server.repo
-./scripts/dev-server.sh
 ```
 
 **Dev server running + need to run full pytest**
@@ -186,14 +155,9 @@ pytest tests/test_parsers.py tests/test_api_client.py
 
 Stop dev-server first for the full suite: `pytest tests/`
 
-**`sync-to-fork.yml` ran but no PR created**
-
-This is normal when the provider files haven't changed since the last sync.
-`create-pull-request` skips PR creation if the diff is empty.
-
 ## E2E Checklist: Zvuk Music
 
-Run before upstream PR or major release:
+Run before a release:
 
 ### Setup
 - [ ] Provider connects successfully (credentials accepted, no error on load)

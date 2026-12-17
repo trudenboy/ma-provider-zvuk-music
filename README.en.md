@@ -4,6 +4,12 @@
 
 > Stream your [Zvuk Music](https://zvuk.com/) library through [Music Assistant](https://music-assistant.io/) with browse, search, playlist management, and lossless playback support.
 
+## Installation in Music Assistant
+
+The provider is distributed through the [Music Assistant Community Catalog](https://github.com/music-assistant/community-catalog) and is available in Music Assistant 2.11+ (including the beta and nightly channels). Enable the community catalog in **Settings → Marketplace**, find **Zvuk Music** (marked **Community**) and click **Add**.
+
+Full instructions: [documentation](https://trudenboy.github.io/ma-provider-zvuk-music/en/configuration/).
+
 ## Quick Start (Docker)
 
 ```bash
@@ -46,4 +52,4 @@ For the full Docker dev environment guide see [docs/dev-docker.md](docs/dev-dock
 
 ## License
 
-[Apache 2.0](LICENSE) — see [CHANGELOG.md](CHANGELOG.md) for version history.
+[MIT](LICENSE) — see [CHANGELOG.md](CHANGELOG.md) for version history.
