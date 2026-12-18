@@ -12,20 +12,10 @@ body:
     attributes:
       label: Версия провайдера
       description: |
-        Укажите версию провайдера Zvuk Music, которая реально установлена в Music Assistant
-        (например, из настроек источника или лога). Версия в репозитории или последнем
-        GitHub Release может отличаться от встроенной в ваш релиз MA.
-      placeholder: "e.g. 1.8.14"
+        Найдите в файле `VERSION` в корне репозитория, или в теге последнего GitHub Release.
+      placeholder: "e.g. 2.1.0"
     validations:
       required: true
-
-  - type: input
-    id: dependency_version
-    attributes:
-      label: Версия zvuk-music (если известна)
-      description: |
-        Укажите версию библиотеки `zvuk-music`, если она видна в логах или зависимостях Music Assistant.
-      placeholder: "e.g. 0.6.6"
 
   - type: input
     id: ma_version
@@ -64,7 +54,5 @@ body:
     id: logs
     attributes:
       label: Соответствующие логи
-      description: |
-        Вставьте соответствующий вывод логов здесь (без токена). Для ошибок 418/ServicePipe
-        приложите первые строки с текстом ошибки и версию MA/провайдера.
+      description: Вставьте соответствующий вывод логов здесь.
       render: text
